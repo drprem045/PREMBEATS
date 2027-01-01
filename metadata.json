@@ -1,0 +1,6 @@
+{
+  "name": "PREMBEATS",
+  "description": "Music Beyond Boundaries — Premium glassmorphism music and video streaming player developed by Prem Sangam.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

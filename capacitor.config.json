@@ -1,0 +1,17 @@
+{
+  "appId": "com.premsangam.prembeats",
+  "appName": "PREMBEATS",
+  "webDir": "dist",
+  "backgroundColor": "#050508",
+  "server": {
+    "androidScheme": "https",
+    "url": "https://ais-pre-idswdabvp4c6og7m3hez6s-206694080297.asia-northeast1.run.app",
+    "cleartext": false
+  },
+  "android": {
+    "backgroundColor": "#050508",
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false
+  }
+}

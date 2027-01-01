@@ -1,0 +1,44 @@
+{
+  "appId": "com.premsangam.prembeats",
+  "productName": "PREMBEATS",
+  "copyright": "Copyright © 2026 Prem Sangam",
+  "directories": {
+    "output": "release"
+  },
+  "files": [
+    "dist/**/*",
+    "dist-server/**/*",
+    "electron/**/*",
+    "package.json"
+  ],
+  "asar": true,
+  "asarUnpack": [
+    "dist/**/*",
+    "dist-server/**/*"
+  ],
+  "win": {
+    "target": [
+      {
+        "target": "nsis",
+        "arch": ["x64"]
+      },
+      {
+        "target": "portable",
+        "arch": ["x64"]
+      }
+    ],
+    "artifactName": "PREMBEATS-${version}-${arch}.${ext}",
+    "publisherName": "Prem Sangam"
+  },
+  "nsis": {
+    "oneClick": false,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "shortcutName": "PREMBEATS",
+    "uninstallDisplayName": "PREMBEATS — Music Beyond Boundaries"
+  },
+  "portable": {
+    "artifactName": "PREMBEATS-Portable-${version}-x64.exe"
+  }
+}

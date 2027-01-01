@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PREM ISLAND</title>
+    <style>
+      :root {
+        --accent: #e11d48;
+        --accent-2: #7c3aed;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html,
+      body {
+        background: transparent;
+        overflow: hidden;
+        font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        color: #f8fafc;
+        user-select: none;
+      }
+      .shell {
+        margin: 8px;
+        border-radius: 999px;
+        background: rgba(12, 12, 20, 0.82);
+        backdrop-filter: blur(24px) saturate(160%);
+        -webkit-backdrop-filter: blur(24px) saturate(160%);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55), 0 0 28px rgba(225, 29, 72, 0.18),
+          0 0 28px rgba(124, 58, 237, 0.16);
+        padding: 10px 12px;
+        transition: border-radius 0.2s ease, padding 0.2s ease;
+      }
+      .shell.expanded {
+        border-radius: 26px;
+        padding: 14px;
+      }
+      .top-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        -webkit-app-region: drag;
+      }
+      .no-drag {
+        -webkit-app-region: no-drag;
+      }
+      .art {
+        width: 40px;
+        height: 40px;
+        border-radius: 999px;
+        object-fit: cover;
+        background: linear-gradient(135deg, var(--accent), var(--accent-2));
+        flex-shrink: 0;
+      }
+      .meta {
+        flex: 1;
+        min-width: 0;
+      }
+      .title {
+        font-size: 13px;
+        font-weight: 600;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .sub {
+        font-size: 11px;
+        color: rgba(226, 232, 240, 0.72);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .bars {
+        display: flex;
+        align-items: flex-end;
+        gap: 2px;
+        height: 14px;
+        flex-shrink: 0;
+      }
+      .bar {
+        width: 2.5px;
+        height: 100%;
+        border-radius: 2px;
+        background: linear-gradient(to top, var(--accent), #a855f7);
+        transform-origin: bottom;
+        transform: scaleY(0.28);
+      }
+      .bars.playing .bar {
+        animation: bounce 0.85s ease-in-out infinite;
+      }
+      .bars.playing .bar:nth-child(2) {
+        animation-delay: 0.2s;
+      }
+      .bars.playing .bar:nth-child(3) {
+        animation-delay: 0.4s;
+      }
+      @keyframes bounce {
+        0%,
+        100% {
+          transform: scaleY(0.28);
+        }
+        50% {
+          transform: scaleY(1);
+        }
+      }
+      button {
+        border: 0;
+        background: rgba(255, 255, 255, 0.08);
+        color: #f8fafc;
+        width: 28px;
+        height: 28px;
+        border-radius: 999px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        flex-shrink: 0;
+        font-size: 12px;
+      }
+      button:hover {
+        background: rgba(255, 255, 255, 0.16);
+      }
+      button.primary {
+        width: 32px;
+        height: 32px;
+        background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      }
+      button.active {
+        background: rgba(225, 29, 72, 0.28);
+        color: #fda4af;
+      }
+      .expanded-body {
+        display: none;
+        margin-top: 12px;
+        padding-top: 12px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        gap: 10px;
+        flex-direction: column;
+      }
+      .shell.expanded .expanded-body {
+        display: flex;
+      }
+      .progress-wrap {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      input[type='range'] {
+        width: 100%;
+        accent-color: var(--accent);
+        cursor: pointer;
+      }
+      .times {
+        display: flex;
+        justify-content: space-between;
+        font-size: 10.5px;
+        color: rgba(226, 232, 240, 0.65);
+        font-variant-numeric: tabular-nums;
+      }
+      .controls {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+      }
+      .notice {
+        font-size: 10.5px;
+        line-height: 1.35;
+        color: #fde68a;
+        background: rgba(245, 158, 11, 0.14);
+        border: 1px solid rgba(245, 158, 11, 0.28);
+        border-radius: 10px;
+        padding: 6px 8px;
+      }
+      .error {
+        font-size: 10.5px;
+        color: #fecdd3;
+        background: rgba(225, 29, 72, 0.18);
+        border-radius: 10px;
+        padding: 6px 8px;
+      }
+      .queue {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        max-height: 118px;
+        overflow-y: auto;
+      }
+      .q-item {
+        width: 100%;
+        height: auto;
+        border-radius: 10px;
+        padding: 6px 8px;
+        justify-content: space-between;
+        text-align: left;
+        background: rgba(255, 255, 255, 0.05);
+      }
+      .q-item.current {
+        background: rgba(225, 29, 72, 0.22);
+      }
+      .q-title {
+        font-size: 11.5px;
+        font-weight: 500;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 240px;
+      }
+      .footer-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .vol {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex: 1;
+        max-width: 130px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="shell" class="shell">
+      <div class="top-row">
+        <img id="art" class="art" alt="" />
+        <div class="meta">
+          <div id="title" class="title">PREM ISLAND</div>
+          <div id="artist" class="sub">Synced to PREMBEATS</div>
+        </div>
+        <div id="bars" class="bars" aria-hidden="true">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </div>
+        <button id="btnPlay" class="primary no-drag" title="Play / Pause">▶</button>
+        <button id="btnNext" class="no-drag" title="Next">⏭</button>
+        <button id="btnExpand" class="no-drag" title="Expand / Collapse">▾</button>
+      </div>
+
+      <div class="expanded-body no-drag">
+        <div id="notice" class="notice" style="display: none"></div>
+        <div id="errBox" class="error" style="display: none"></div>
+
+        <div class="progress-wrap">
+          <input id="seek" type="range" min="0" max="100" step="1" value="0" />
+          <div class="times">
+            <span id="curTime">0:00</span>
+            <span id="durTime">0:00</span>
+          </div>
+        </div>
+
+        <div class="controls">
+          <button id="btnShuffle" title="Shuffle">⇄</button>
+          <button id="btnPrev" title="Previous">⏮</button>
+          <button id="btnPlayExp" class="primary" title="Play / Pause">▶</button>
+          <button id="btnNextExp" title="Next">⏭</button>
+          <button id="btnRepeat" title="Repeat">↻</button>
+        </div>
+
+        <div id="queueList" class="queue"></div>
+
+        <div class="footer-row">
+          <div class="vol">
+            <button id="btnMute" title="Mute">🔊</button>
+            <input id="vol" type="range" min="0" max="1" step="0.02" value="0.82" />
+          </div>
+          <div style="display: flex; gap: 4px">
+            <button id="btnPin" title="Always on top">📌</button>
+            <button id="btnMain" title="Open main window">⤢</button>
+            <button id="btnClose" title="Close floating window (keeps app playing)">✕</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const api = window.prembeatsElectron;
+      const shell = document.getElementById('shell');
+      const artEl = document.getElementById('art');
+      const titleEl = document.getElementById('title');
+      const artistEl = document.getElementById('artist');
+      const barsEl = document.getElementById('bars');
+      const btnPlay = document.getElementById('btnPlay');
+      const btnPlayExp = document.getElementById('btnPlayExp');
+      const btnNext = document.getElementById('btnNext');
+      const btnNextExp = document.getElementById('btnNextExp');
+      const btnPrev = document.getElementById('btnPrev');
+      const btnExpand = document.getElementById('btnExpand');
+      const btnShuffle = document.getElementById('btnShuffle');
+      const btnRepeat = document.getElementById('btnRepeat');
+      const btnMute = document.getElementById('btnMute');
+      const btnPin = document.getElementById('btnPin');
+      const btnMain = document.getElementById('btnMain');
+      const btnClose = document.getElementById('btnClose');
+      const seekEl = document.getElementById('seek');
+      const curTimeEl = document.getElementById('curTime');
+      const durTimeEl = document.getElementById('durTime');
+      const volEl = document.getElementById('vol');
+      const noticeEl = document.getElementById('notice');
+      const errBoxEl = document.getElementById('errBox');
+      const queueListEl = document.getElementById('queueList');
+
+      let expanded = false;
+      const fmt = (s) => {
+        const sec = Math.max(0, Math.floor(Number(s) || 0));
+        return `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
+      };
+      const send = (type, extra = {}) => api?.sendIslandAction?.({ type, ...extra });
+
+      btnExpand.onclick = () => {
+        expanded = !expanded;
+        shell.classList.toggle('expanded', expanded);
+        btnExpand.textContent = expanded ? '▴' : '▾';
+        api?.resizeFloatingWindow?.(expanded ? 404 : 84);
+      };
+      btnPlay.onclick = () => send('toggle-play');
+      btnPlayExp.onclick = () => send('toggle-play');
+      btnPrev.onclick = () => send('prev');
+      btnNext.onclick = () => send('next');
+      btnNextExp.onclick = () => send('next');
+      btnShuffle.onclick = () => send('toggle-shuffle');
+      btnRepeat.onclick = () => send('cycle-repeat');
+      btnMute.onclick = () => send('toggle-mute');
+      btnPin.onclick = () => send('toggle-always-on-top');
+      btnMain.onclick = () => send('focus-main');
+      btnClose.onclick = () => api?.closeFloatingWindow?.();
+      seekEl.oninput = (e) => send('seek', { time: Number(e.target.value) });
+      volEl.oninput = (e) => send('volume', { volume: Number(e.target.value) });
+
+      api?.onIslandState?.((st) => {
+        if (!st) return;
+        const tr = st.track;
+        titleEl.textContent = tr ? tr.title : 'PREM ISLAND';
+        artistEl.textContent = tr
+          ? `${tr.artist}${st.isYoutube ? ' · Official YouTube Player in main app' : ''}`
+          : 'Synced to PREMBEATS';
+        if (tr && tr.artwork) {
+          artEl.src = tr.artwork;
+          artEl.style.visibility = 'visible';
+        } else {
+          artEl.removeAttribute('src');
+        }
+        const playSym = st.isPlaying ? '⏸' : '▶';
+        btnPlay.textContent = playSym;
+        btnPlayExp.textContent = playSym;
+        barsEl.classList.toggle('playing', Boolean(st.isPlaying));
+
+        const dur = Number(st.duration) || 0;
+        seekEl.max = String(Math.max(dur, 1));
+        seekEl.value = String(Math.min(Number(st.currentTime) || 0, Math.max(dur, 1)));
+        curTimeEl.textContent = fmt(st.currentTime);
+        durTimeEl.textContent = fmt(dur);
+
+        volEl.value = String(typeof st.volume === 'number' ? st.volume : 0.82);
+        btnMute.textContent = st.isMuted || st.volume === 0 ? '🔇' : '🔊';
+        btnShuffle.classList.toggle('active', Boolean(st.shuffle));
+        btnRepeat.classList.toggle('active', st.repeat && st.repeat !== 'off');
+        btnRepeat.textContent = st.repeat === 'one' ? '①' : '↻';
+        btnPin.classList.toggle('active', Boolean(st.alwaysOnTop));
+
+        if (st.isYoutube) {
+          noticeEl.style.display = 'block';
+          noticeEl.textContent =
+            'Official YouTube video stays visible in the main window (original ads & controls preserved). Controls stay synced.';
+        } else {
+          noticeEl.style.display = 'none';
+        }
+
+        if (st.error) {
+          errBoxEl.style.display = 'block';
+          errBoxEl.textContent = st.error;
+        } else {
+          errBoxEl.style.display = 'none';
+        }
+
+        queueListEl.innerHTML = '';
+        (st.queue || []).slice(0, 5).forEach((item) => {
+          const b = document.createElement('button');
+          b.className = 'q-item' + (tr && item.id === tr.id ? ' current' : '');
+          const s1 = document.createElement('span');
+          s1.className = 'q-title';
+          s1.textContent = item.title;
+          const s2 = document.createElement('span');
+          s2.style.fontSize = '10.5px';
+          s2.style.opacity = '0.65';
+          s2.textContent = item.duration > 0 ? fmt(item.duration) : 'YT';
+          b.appendChild(s1);
+          b.appendChild(s2);
+          b.onclick = () => send('play-queue-item', { trackId: item.id });
+          queueListEl.appendChild(b);
+        });
+      });
+    </script>
+  </body>
+</html>
