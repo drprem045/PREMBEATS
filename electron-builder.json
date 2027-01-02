@@ -18,9 +18,10 @@
   ],
   "win": {
     "target": [
-      {
-        "target": "nsis",
-        "arch": ["x64"]
+      "win": {
+        "target": ["nsis", "portable"],
+        "artifactName": "PREMBEATS-${version}-${arch}.${ext}",
+        "publisherName": "Prem Sangam"
       },
       {
         "target": "portable",
