@@ -17,9 +17,11 @@
     "dist-server/**/*"
   ],
   "win": {
-    "target": ["nsis", "portable"],
-    "artifactName": "PREMBEATS-${version}-${arch}.${ext}",
-    "publisherName": "Prem Sangam"
+    "target": [
+      "nsis",
+      "portable"
+    ],
+    "artifactName": "PREMBEATS-${version}-${arch}.${ext}"
   },
   "nsis": {
     "oneClick": false,
