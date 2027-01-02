@@ -20,7 +20,7 @@
     "target": [
       "nsis",
       "portable"
-    ],
+    ],"icon": "public/pwa-512x512.png",
     "artifactName": "PREMBEATS-${version}-${arch}.${ext}"
   },
   "nsis": {
