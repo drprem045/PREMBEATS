@@ -162,10 +162,15 @@ function stopLocalBackend() {
 }
 
 function resolveAppIcon() {
-  const packagedIcon = resolveAppResource('dist', 'src', 'assets', 'images', 'prembeats_app_icon_1798780828630.jpg');
-  if (fs.existsSync(packagedIcon)) return packagedIcon;
-  const devIcon = path.join(__dirname, '../src/assets/images/prembeats_app_icon_1798780828630.jpg');
-  return fs.existsSync(devIcon) ? devIcon : undefined;
+  const candidates = [
+    resolveAppResource('dist', 'pwa-512x512.png'),
+    path.join(__dirname, '../public/pwa-512x512.png'),
+    resolveAppResource('dist', 'assets', 'aistudio', 'Glossy_Neon_Music_Icon__1__b23eb758.png'),
+    path.join(__dirname, '../public/assets/aistudio/Glossy_Neon_Music_Icon__1__b23eb758.png'),
+    resolveAppResource('dist', 'src', 'assets', 'images', 'prembeats_app_icon_1798780828630.jpg'),
+    path.join(__dirname, '../src/assets/images/prembeats_app_icon_1798780828630.jpg'),
+  ];
+  return candidates.find((p) => fs.existsSync(p));
 }
 
 function createWindow(targetUrl) {

@@ -21,7 +21,7 @@ jobs:
         run: npm install --legacy-peer-deps
 
       - name: Install Electron & Electron Builder
-        run: npm install --save-dev electron electron-builder --legacy-peer-deps
+        run: npm install --no-save --legacy-peer-deps electron electron-builder
 
       - name: Build frontend and bundled backend
         run: |
@@ -36,3 +36,4 @@ jobs:
         with:
           name: PREMBEATS-Windows-x64
           path: release/*.exe
+          retention-days: 30

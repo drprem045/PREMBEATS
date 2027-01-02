@@ -15,11 +15,11 @@ if %errorlevel% neq 0 (
 )
 
 echo [1/4] Installing project dependencies...
-call npm install
+call npm install --legacy-peer-deps
 if %errorlevel% neq 0 goto fail
 
-echo [2/4] Installing Electron and Electron Builder (dev)...
-call npm install --save-dev electron electron-builder
+echo [2/4] Installing Electron and Electron Builder...
+call npm install --no-save --legacy-peer-deps electron electron-builder
 if %errorlevel% neq 0 goto fail
 
 echo [3/4] Building React frontend and bundling local backend server...
