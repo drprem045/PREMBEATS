@@ -17,17 +17,7 @@
     "dist-server/**/*"
   ],
   "win": {
-    "target": [
-      "win": {
-        "target": ["nsis", "portable"],
-        "artifactName": "PREMBEATS-${version}-${arch}.${ext}",
-        "publisherName": "Prem Sangam"
-      },
-      {
-        "target": "portable",
-        "arch": ["x64"]
-      }
-    ],
+    "target": ["nsis", "portable"],
     "artifactName": "PREMBEATS-${version}-${arch}.${ext}",
     "publisherName": "Prem Sangam"
   },
