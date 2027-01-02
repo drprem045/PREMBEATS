@@ -21,7 +21,7 @@ jobs:
         run: npm install --legacy-peer-deps
 
       - name: Install Electron & Electron Builder
-        run: npm install --save-dev electron electron-builder--legacy-peer-deps
+        run: npm install --save-dev electron electron-builder --legacy-peer-deps
 
       - name: Build frontend and bundled backend
         run: |
